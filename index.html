@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Holidays from the Lee-Mandels</title>
+<style>
+@font-face{font-family:'Caladea';src:url(fonts/Caladea-Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Caladea';src:url(fonts/Caladea-Italic.ttf) format('truetype');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:'Caladea';src:url(fonts/Caladea-Bold.ttf) format('truetype');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Caladea';src:url(fonts/Caladea-BoldItalic.ttf) format('truetype');font-weight:700;font-style:italic;font-display:block}
+</style>
+<style>
+:root{color-scheme:light;--green:#1f4d2e;--deep:#163a22;--cream:#fcfaf4;--gold:#b8975a;--red:#9e2a2b;--ink:#2b2b2b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--deep);color:var(--cream);font:16px/1.5 Caladea,Georgia,serif;overflow:hidden;display:flex;flex-direction:column}
+#wrap{flex:1;position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#efe8d8 url(img/bg.jpg) center/cover;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#stage .el{position:absolute;opacity:0;will-change:opacity}
+.ph{background:#fff;border:1px solid var(--gold);padding:6px;box-shadow:0 8px 26px rgba(60,40,20,.28)}
+.win{position:relative;overflow:hidden}
+.win canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tx{color:var(--ink)}
+.tx p{margin:0 0 22px;font-size:40px;line-height:58px}
+.tx .h{font-weight:700;font-size:31px;line-height:50px;height:50px;letter-spacing:3.5px;color:var(--green);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tx.c .h{justify-content:center}
+.tx .h img{width:30px;height:30px}
+.tx .cap{margin:0;font-style:italic;font-size:33px;line-height:44px;color:#6b6b6b}
+.tx .sub{margin:0 0 2px;font-style:italic;font-size:40px;line-height:58px}
+.tx .big{margin:0 0 18px;font-size:46px;line-height:64px}
+.tx .sig{margin:0;font-style:italic;font-size:62px;line-height:78px;color:var(--green)}
+.tx ul{margin:0;padding:0;list-style:none}
+.tx li{position:relative;padding-left:40px;font-size:40px;line-height:54px}
+.tx li::before{content:"\2022";position:absolute;left:8px;color:var(--green)}
+.tx.c{text-align:center}
+.eyebrow{font-size:34px;letter-spacing:6px;color:var(--red);text-align:center;line-height:50px;white-space:nowrap}
+.title{font-weight:700;font-size:92px;line-height:130px;color:var(--green);text-align:center;white-space:nowrap}
+#cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7%;background:linear-gradient(transparent 45%,rgba(22,58,34,.18))}
+#cover[hidden]{display:none}
+#bigplay{font:700 22px/1 Caladea,Georgia,serif;letter-spacing:.5px;color:var(--cream);background:var(--green);border:2px solid var(--gold);border-radius:999px;padding:18px 34px 18px 28px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#bigplay:hover{background:#28603a}
+#bigplay svg{width:26px;height:26px}
+#bar{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}
+#bar button{font:16px/1 Caladea,Georgia,serif;color:var(--cream);background:transparent;border:1px solid rgba(184,151,90,.6);border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.08)}
+#bar button:focus-visible,#bigplay:focus-visible{outline:3px solid #e8d49a;outline-offset:2px}
+#bar svg{width:18px;height:18px;fill:currentColor}
+#count{min-width:72px;text-align:center;color:#d9cfb4;font-variant-numeric:tabular-nums}
+#prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+#prog i{display:block;height:100%;width:0;background:var(--gold)}
+#hint{display:none;text-align:center;color:#d9cfb4;font-size:14px;padding:6px 12px 0}
+@media (orientation:portrait) and (max-width:700px){#hint{display:block}}
+</style>
+</head>
+<body>
+<div id="hint">Turn your phone sideways for bigger text.</div>
+<div id="wrap">
+  <div id="stage" aria-live="polite"></div>
+  <div id="cover"><button id="bigplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>Play the letter</button></div>
+  <div id="prog"><i></i></div>
+</div>
+<div id="bar">
+  <button id="back" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg>Back</button>
+  <button id="pp" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="ppi"><path d="M7 4.5v15l13-7.5z"/></svg><span id="ppl">Play</span></button>
+  <button id="next" type="button" aria-label="Next section">Next<svg viewBox="0 0 24 24"><path d="M5 5v14l10-7zM16 5h2v14h-2z"/></svg></button>
+  <span id="count">1 of 18</span>
+  <button id="mute" type="button" aria-pressed="false">Music on</button>
+  <button id="fs" type="button">Full screen</button>
+</div>
+<audio id="music" src="music.mp3" preload="auto"></audio>
+<script>
+{
+const SC = [{"dur": 6.5, "els": [{"type": "eyebrow", "pos": [360, 360], "w": 1200, "t0": 0.3}, {"type": "title", "pos": [110, 430], "w": 1700, "t0": 0.9}, {"type": "image", "src": "img/s00_2.png", "pos": [390, 585], "size": [1140, 66], "t0": 1.6}]}, {"dur": 13.2, "els": [{"type": "photo", "src": "img/s01.jpg", "box": [212, 118, 595, 700], "z": [1.0, 1.08], "pan": [0, -0.3], "t0": 0.2}, {"type": "text", "items": [{"k": "cap", "t": "AI family portrait of Lori, Teddy, Nic and Piper (Teddy’s bestie)"}], "w": 595, "align": "left", "pos": [212, 834], "t0": 0.5}, {"type": "text", "items": [{"k": "p", "t": "Dear friends and family,"}, {"k": "p", "t": "Here’s a look back at our 2026, a year spent mostly close to home, with a bit more socializing and a lot more power tools."}], "w": 820, "align": "left", "pos": [887, 382], "t0": 0.8}]}, {"dur": 25.466666666666665, "els": [{"type": "photo", "src": "img/s02.jpg", "box": [140, 170, 640, 640], "z": [1.02, 1.1], "pan": [0, 0.3], "t0": 0.2}, {"type": "text", "items": [{"k": "cap", "t": "Some say they are merging."}], "w": 640, "align": "left", "pos": [140, 826], "t0": 0.5}, {"type": "text", "items": [{"k": "h", "t": "TEDDY", "paw": true}, {"k": "p", "t": "Teddy is our very cute Poodle mix. He’s been with us for about a year and a half and has adapted well to his life as a San Francisco dog: his DNA has been analyzed, his steps monitored by a tracker, and he has more haircare products and brushes than his humans. Lori and Teddy are fixtures at the local dog park where they have many canine and human friends in the 6:00 pm crowd. Some think that they are starting to merge."}], "w": 920, "align": "left", "pos": [860, 252], "t0": 0.8}]}, {"dur": 6.0, "els": [{"type": "photo", "src": "img/s03.jpg", "box": [240, 128, 1440, 720], "z": [1.0, 1.1], "pan": [0.5, -0.2], "t0": 0.2}, {"type": "text", "items": [{"k": "cap", "t": "Teddy as Ron Perlman’s body double."}], "w": 1440, "align": "center", "pos": [240, 868], "t0": 0.9}]}, {"dur": 9.466666666666667, "els": [{"type": "text", "items": [{"k": "h", "t": "BLUE TSUNAMI", "paw": false}, {"k": "p", "t": "After 2+ years of avoiding the news, we have started listening to news on a limited basis and are entertaining cautious hope for 2027."}], "w": 1100, "align": "left", "pos": [410, 397], "t0": 0.5}]}, {"dur": 8.433333333333334, "els": [{"type": "photo", "src": "img/s05.jpg", "box": [964, 210, 832, 640], "z": [1.0, 1.08], "pan": [-0.3, 0], "t0": 0.2}, {"type": "text", "items": [{"k": "h", "t": "INCREASED SOCIALIZATION", "paw": false}, {"k": "p", "t": "Between book club, mah-jongg, and the Holmes Ranch Association (HRA) board, Nic is getting out more."}], "w": 760, "align": "left", "pos": [124, 397], "t0": 0.8}]}, {"dur": 17.466666666666665, "els": [{"type": "text", "items": [{"k": "p", "t": "Below Nic is inspecting the new fish passage along our road and creek in her role as HRA road manager. This was a project 10 years in the planning, with funding from Federal and State agencies. Mill Creek is habitat for salmon and steelhead, and this structure will help the fishes get to their preferred spawning places."}], "w": 1500, "align": "left", "pos": [210, 95], "t0": 0.3}, {"type": "photo", "src": "img/s06.jpg", "box": [280, 399, 1360, 566], "z": [1.0, 1.06], "pan": [0.4, 0], "t0": 1.2}]}, {"dur": 9.7, "els": [{"type": "text", "items": [{"k": "p", "t": "Volunteering for a role where she brings zero knowledge or expertise is not new to Nic, the former Interim IT Director of her department at UCSF."}], "w": 1100, "align": "left", "pos": [410, 422], "t0": 0.5}]}, {"dur": 10.7, "els": [{"type": "text", "items": [{"k": "h", "t": "POWER TOOLS", "paw": false}], "w": 1200, "align": "center", "pos": [360, 343], "t0": 0.3}, {"type": "text", "items": [{"k": "sub", "t": "New"}, {"k": "gap", "v": 8}, {"k": "b", "t": "6-ton electric wood splitter"}, {"k": "b", "t": "Cordless circular saw"}, {"k": "b", "t": "Angle grinder"}], "w": 620, "align": "left", "pos": [250, 433], "t0": 0.9}, {"type": "text", "items": [{"k": "sub", "t": "Favorites"}, {"k": "gap", "v": 8}, {"k": "b", "t": "Chain saw (we have three, and really could use a fourth)"}, {"k": "b", "t": "Nail gun"}, {"k": "b", "t": "Electric branch clipper"}], "w": 700, "align": "left", "pos": [970, 433], "t0": 1.8}]}, {"dur": 18.933333333333334, "els": [{"type": "photo", "src": "img/s09.jpg", "box": [1066, 210, 768, 640], "z": [1.0, 1.08], "pan": [0.3, 0], "t0": 0.2}, {"type": "text", "items": [{"k": "h", "t": "DUMP RUNS", "paw": false}, {"k": "p", "t": "We did a lot of clean-up at the yurts this year: clearing brush and trees, taking down an old shed, and cleaning up years of accumulation. Nic is on a first-name basis with Jose from the Ukiah transfer station (dump). Lori has kept Bugbag (the truck) in excellent working order for the 45-minute drive, notwithstanding some screeching belts and other minor inconveniences."}], "w": 900, "align": "left", "pos": [86, 281], "t0": 0.8}]}, {"dur": 15.466666666666667, "els": [{"type": "photo", "src": "img/s10.jpg", "box": [86, 210, 768, 640], "z": [1.0, 1.08], "pan": [0, 0.3], "t0": 0.2}, {"type": "text", "items": [{"k": "p", "t": "Lori built a new wood shed which will be put to use to protect the wood our cleanup projects produced. Her commitment to build it mostly with what was on hand so as to reduce our pile of piles resulted in some idiosyncratic design decisions. Thus far it stands."}], "w": 900, "align": "left", "pos": [934, 364], "t0": 0.8}]}, {"dur": 5.5, "els": [{"type": "photo", "src": "img/s11.jpg", "box": [210, 189, 1500, 681], "z": [1.0, 1.08], "pan": [-0.5, 0], "t0": 0.2}]}, {"dur": 14.933333333333334, "els": [{"type": "photo", "src": "img/s12.jpg", "box": [108, 220, 744, 620], "z": [1.0, 1.08], "pan": [0, 0], "t0": 0.2}, {"type": "text", "items": [{"k": "h", "t": "STAYING HOME", "paw": false}, {"k": "p", "t": "Unlike many, we did not hit roads, skies or seas to explore the world. We have been enjoying our comfy apartment and chaise lounge, and catching up on the classics, including:"}, {"k": "b", "t": "The Great British Bake Off"}, {"k": "b", "t": "Columbo"}, {"k": "b", "t": "Home renovation shows"}, {"k": "b", "t": "Cozy village murder shows"}, {"k": "b", "t": "Viking documentaries"}], "w": 880, "align": "left", "pos": [932, 233], "t0": 0.8}]}, {"dur": 20.2, "els": [{"type": "text", "items": [{"k": "p", "t": "We have set up an indoor herb and sprout garden and are developing plans for the backyard. A Meyer lemon tree has also worked its way into our apartment and valiantly hangs on under grow lights. Thus far its fruit has remained steadfastly green. We are curing a half gallon of olives that our neighbor up in Philo gave us. They could be ready in May or June."}], "w": 1240, "align": "left", "pos": [340, 364], "t0": 0.5}]}, {"dur": 14.933333333333334, "els": [{"type": "photo", "src": "img/s14.jpg", "box": [1220, 170, 540, 720], "z": [1.0, 1.08], "pan": [0, -0.3], "t0": 0.2}, {"type": "text", "items": [{"k": "h", "t": "VALKYRIES", "paw": false}, {"k": "p", "t": "Our local WNBA team won the championship in their second year and we jumped right on the bandwagon. Unlike the Warriors, their games are affordable and the vibes are immaculate. When we are wearing team swag strangers strike up conversation with us and share the happiness."}], "w": 980, "align": "left", "pos": [160, 339], "t0": 0.8}]}, {"dur": 21.466666666666665, "els": [{"type": "text", "items": [{"k": "h", "t": "HEALTH AND WELLBEING", "paw": false}, {"k": "p", "t": "We endured a significant amount of scanning, scoping, poking, and zooming, but the humans managed to avoid surgery in 2026. Teddy had an unfortunate and potentially lethal encounter with what was likely a poisonous mushroom and is currently on the mend. This experience has quashed any dreams of him becoming a truffle dog. He will have to earn his keep by flashing his pearly whites and relying on the kindness of strangers."}], "w": 1240, "align": "left", "pos": [340, 310], "t0": 0.5}]}, {"dur": 16.466666666666665, "els": [{"type": "photo", "src": "img/s16.jpg", "box": [1205, 230, 510, 600], "z": [1.0, 1.1], "pan": [0, 0], "t0": 0.2}, {"type": "text", "items": [{"k": "pt", "runs": [["Pro Tip:", "BoldItalic", "#1f4d2e"], ["We strongly recommend the use of Claude over Chat GPT for portrait editing. Without being asked, Chat erases 30 years from your picture while Claude takes off a more generous 40 years (see above). AI may steal our retirement, crash our internet, and threaten our civilization but we’ll be forever young.", "Italic", "#1f4d2e"]]}], "w": 920, "align": "left", "pos": [205, 335], "t0": 0.8}]}, {"dur": 9.0, "els": [{"type": "image", "src": "img/s17_0.png", "pos": [800, 177], "size": [320, 320], "t0": 0.3}, {"type": "text", "items": [{"k": "big", "t": "Wishing you a warm and happy holiday season and all the best in 2027."}], "w": 1000, "align": "center", "pos": [460, 527], "t0": 1.0}, {"type": "text", "items": [{"k": "big", "t": "With love,"}], "w": 1000, "align": "center", "pos": [460, 703], "t0": 1.9}, {"type": "text", "items": [{"k": "sig", "t": "Nicolé, Lori and Teddy"}], "w": 1000, "align": "center", "pos": [460, 795], "t0": 2.4}]}];
+const stage = document.getElementById('stage'), wrap = document.getElementById('wrap');
+const audio = document.getElementById('music');
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FI = 0.7, FO = 0.7;
+const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+let idx = 0, t = 0, playing = false, ended = false, last = 0, els = [], started = false, fadeTimer = null;
+
+const IM = {};
+for (const s of SC) for (const e of s.els) if (e.src && !IM[e.src]) { const im = new Image(); im.src = e.src; IM[e.src] = im; }
+let K = 1;
+function shrink(im, W, H) {
+  // halve in steps, then a last high-quality pass, so fine detail is averaged, not skipped
+  let c = im, w = im.naturalWidth, h = im.naturalHeight;
+  while (w / 2 > W && h / 2 > H) {
+    const n = document.createElement('canvas'); n.width = Math.round(w / 2); n.height = Math.round(h / 2);
+    const x = n.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    x.drawImage(c, 0, 0, n.width, n.height); c = n; w = n.width; h = n.height;
+  }
+  const n = document.createElement('canvas'); n.width = W; n.height = H;
+  const x = n.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(c, 0, 0, W, H); return n;
+}
+function prep(el) {
+  const im = IM[el.src], [, , w, h] = el.box;
+  const W = Math.max(2, Math.round(w * K)), H = Math.max(2, Math.round(h * K));
+  el.cv.width = W; el.cv.height = H; el.pre = null;
+  const go = () => { if (!el.cv.isConnected) return; const zm = el.z[1] * 1.002; el.pre = shrink(im, Math.round(W * zm), Math.round(H * zm)); el.last = null; if (!playing) draw(); };
+  if (im.complete && im.naturalWidth) go(); else (im.decode ? im.decode() : Promise.reject()).then(go, () => im.addEventListener('load', go, { once: true }));
+}
+function paint(el, z, e) {
+  const pre = el.pre; if (!pre) return;
+  const key = z.toFixed(5) + e.toFixed(5); if (el.last === key) return; el.last = key;
+  const SW = pre.width, SH = pre.height, sw = SW / z, sh = SH / z;
+  const sx = SW / 2 + el.pan[0] * (SW - sw) / 2 * (2 * e - 1) - sw / 2;
+  const sy = SH / 2 + el.pan[1] * (SH - sh) / 2 * (2 * e - 1) - sh / 2;
+  const x = el.cv.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(pre, sx, sy, sw, sh, 0, 0, el.cv.width, el.cv.height);
+}
+let refit = null;
+function fit() {
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  const s = Math.min(w / 1920, h / 1080);
+  stage.style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`;
+  const k = Math.min(2.5, s * (window.devicePixelRatio || 1));
+  if (Math.abs(k - K) > 0.01) { K = k; clearTimeout(refit); refit = setTimeout(() => { for (const el of els) if (el.type === 'photo') prep(el); }, 150); }
+}
+new ResizeObserver(fit).observe(wrap);
+
+function itemHTML(it) {
+  if (it.k === 'h') return `<div class="h">${it.paw ? '<img src="img/paw.png" alt="">' : ''}${esc(it.t)}</div>`;
+  if (it.k === 'gap') return `<div style="height:${+it.v}px"></div>`;
+  if (it.k === 'pt') return `<p>${it.runs.map(r => `<span style="color:${esc(r[2])};${/Bold/.test(r[1]) ? 'font-weight:700;' : ''}${/Italic/.test(r[1]) ? 'font-style:italic;' : ''}">${esc(r[0])}</span>`).join(' ')}</p>`;
+  if (it.k === 'p') return `<p>${esc(it.t)}</p>`;
+  return `<p class="${it.k}">${esc(it.t)}</p>`;
+}
+function textHTML(items) {
+  let out = '', ul = [];
+  const flush = () => { if (ul.length) { out += `<ul>${ul.join('')}</ul>`; ul = []; } };
+  for (const it of items) { if (it.k === 'b') ul.push(`<li>${esc(it.t)}</li>`); else { flush(); out += itemHTML(it); } }
+  flush(); return out;
+}
+function build(i) {
+  stage.innerHTML = '';
+  els = SC[i].els.map(e => {
+    const d = document.createElement('div'); d.className = 'el';
+    if (e.type === 'photo') {
+      const [x, y, w, h] = e.box;
+      d.classList.add('ph'); Object.assign(d.style, { left: (x - 7) + 'px', top: (y - 7) + 'px' });
+      d.innerHTML = `<div class="win" style="width:${w}px;height:${h}px"><canvas></canvas></div>`;
+      e.cv = d.querySelector('canvas'); e.pre = null;
+    } else if (e.type === 'text') {
+      d.classList.add('tx'); if (e.align === 'center') d.classList.add('c');
+      Object.assign(d.style, { left: e.pos[0] + 'px', top: e.pos[1] + 'px', width: e.w + 'px' });
+      d.innerHTML = textHTML(e.items);
+    } else if (e.type === 'eyebrow' || e.type === 'title') {
+      d.classList.add(e.type); Object.assign(d.style, { left: e.pos[0] + 'px', top: e.pos[1] + 'px', width: e.w + 'px' });
+      d.textContent = e.type === 'title' ? 'Happy Holidays from the Lee-Mandels' : 'THE LEE-MANDEL FAMILY  ·  2026';
+    } else {
+      Object.assign(d.style, { left: e.pos[0] + 'px', top: e.pos[1] + 'px', width: e.size[0] + 'px', height: e.size[1] + 'px' });
+      d.innerHTML = `<img src="${esc(e.src)}" alt="" style="width:100%;height:100%;display:block">`;
+    }
+    stage.appendChild(d); e.node = d; if (e.type === 'photo') prep(e); return e;
+  });
+  $('count').textContent = `${i + 1} of ${SC.length}`;
+}
+function draw() {
+  const sc = SC[idx], dur = sc.dur, isLast = idx === SC.length - 1;
+  const sf = ease(t / FI) * (isLast ? 1 : ease((dur - t) / FO));
+  const p = Math.min(1, t / dur), e = reduce ? 0 : 0.5 - 0.5 * Math.cos(Math.PI * p);
+  for (const el of els) {
+    el.node.style.opacity = (sf * ease((t - el.t0) / 0.8)).toFixed(3);
+    if (el.type === 'photo') {
+      const [, , w, h] = el.box, z = el.z[0] + (el.z[1] - el.z[0]) * e;
+      const dx = el.pan[0] * (w - w / z) / 2 * (2 * e - 1), dy = el.pan[1] * (h - h / z) / 2 * (2 * e - 1);
+      paint(el, z, e);
+    }
+  }
+  let before = 0; for (let k = 0; k < idx; k++) before += SC[k].dur;
+  const total = SC.reduce((a, s) => a + s.dur, 0);
+  $('prog').firstElementChild.style.width = (100 * Math.min(1, (before + t) / total)) + '%';
+}
+function go(i) {
+  idx = Math.max(0, Math.min(SC.length - 1, i)); t = 0; ended = false;
+  build(idx); draw();
+}
+function fadeMusicOut() {
+  if (fadeTimer || audio.paused) return;
+  const v0 = audio.volume; let k = 0;
+  fadeTimer = setInterval(() => { k++; audio.volume = Math.max(0, v0 * (1 - k / 40)); if (k >= 40) { clearInterval(fadeTimer); fadeTimer = null; audio.pause(); audio.volume = 1; } }, 100);
+}
+function setPlaying(on) {
+  playing = on;
+  $('ppl').textContent = on ? 'Pause' : (ended ? 'Watch again' : 'Play');
+  $('pp').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  $('ppi').innerHTML = on ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
+}
+function tick(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) {
+    t += dt;
+    const dur = SC[idx].dur;
+    if (t >= dur) {
+      if (idx < SC.length - 1) go(idx + 1);
+      else { t = dur; ended = true; setPlaying(false); if (audio.duration - audio.currentTime > 6) fadeMusicOut(); }
+    }
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+function startMusic(fromStart) {
+  if (fromStart) { try { audio.currentTime = 0; } catch (_) {} }
+  audio.volume = 1;
+  const pr = audio.play(); if (pr) pr.catch(() => {});
+}
+function play() {
+  $('cover').hidden = true;
+  if (ended || !started) { started = true; if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; } go(0); startMusic(true); }
+  else if (!audio.ended && audio.currentTime < (audio.duration || 1e9) - 0.2) startMusic(false);
+  setPlaying(true);
+}
+function pause() { audio.pause(); setPlaying(false); }
+$('bigplay').onclick = play;
+$('pp').onclick = () => playing ? pause() : play();
+$('next').onclick = () => { if (!started) { play(); } go(idx + 1); if (!playing && !ended) draw(); };
+$('back').onclick = () => { go(t > 2 ? idx : idx - 1); };
+$('mute').onclick = () => { audio.muted = !audio.muted; $('mute').textContent = audio.muted ? 'Music off' : 'Music on'; $('mute').setAttribute('aria-pressed', audio.muted); };
+$('fs').onclick = () => { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); if (r && r.catch) r.catch(() => { $('fs').hidden = true; }); };
+addEventListener('keydown', ev => {
+  if (ev.target.closest && ev.target.closest('button') && (ev.key === ' ' || ev.key === 'Enter')) return;
+  if (ev.key === 'ArrowRight') { ev.preventDefault(); $('next').click(); }
+  else if (ev.key === 'ArrowLeft') { ev.preventDefault(); $('back').click(); }
+  else if (ev.key === ' ') { ev.preventDefault(); $('pp').click(); }
+});
+// cover: show the title page fully drawn behind the Play button
+go(0); t = SC[0].dur * 0.6; draw(); t = 0;
+document.fonts && document.fonts.ready.then(fit);
+fit(); requestAnimationFrame(n => { last = n; tick(n); });
+}
+</script>
+</body>
+</html>
